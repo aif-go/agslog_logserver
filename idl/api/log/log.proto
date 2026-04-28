@@ -1,0 +1,89 @@
+syntax = "proto3";
+
+option java_multiple_files = true; //指定是否生成单个Java文件
+option java_package = "com.allinfinance.omp.log";
+option java_outer_classname = "LogGrpcProto";
+option objc_class_prefix = "OMP"; //Objective-C 类的前缀，避免与代码库类包冲突; OMPLogGrpcProto
+
+package api.log;
+option go_package = "ag-core/contribute/agslog_logserver_v1/api/log";
+
+import "google/protobuf/empty.proto";
+
+service DataCollect {
+    rpc Send (ProtoBufMessage) returns (google.protobuf.Empty) {}
+}
+
+message ProtoBufMessage {
+    // TRACE/LOG/GATE_MSG
+    string type = 1;
+    bytes msg = 2;
+}
+
+message ProtoBufLogArray {
+    repeated ProtoBufLog log = 1;
+}
+
+message ProtoBufLog {
+    string traceId = 1;
+    string segmentId = 2;
+    string parentId = 3;
+    string threadName = 4;
+    string className = 5;
+    string methodName = 6;
+    string logLevel = 7;
+
+    int64 createTimeLong = 8;
+    string content = 9;
+
+    map<string, string> tags = 10;
+    string appName = 11;
+    string sysName = 12;
+    string bank = 13;
+    string env = 14;
+}
+
+message ProtoBufTraceArray {
+    repeated ProtoBufTrace trace = 1;
+}
+
+message ProtoBufTrace {
+    string traceId = 1;
+    string segmentId = 2;
+    string parentId = 3;
+    string threadName = 4;
+    string uri = 5;
+
+    int64 createTimeLong = 6;
+    map<string, string> requestContent = 7;
+    map<string, string> responseContent = 8;
+    int64 costTime = 9;
+    string errno = 10;
+    string errmsg = 11;
+
+    map<string, string> tags = 12;
+    string appName = 13;
+    string sysName = 14;
+    string bank = 15;
+    string env = 16;
+}
+
+message ProtoBufGateMsgArray {
+    repeated ProtoBufGateMsg gateMsg = 1;
+}
+
+message ProtoBufGateMsg {
+    string traceId = 1;
+    string tradeId = 2;
+    string tradeType = 3;
+    string direction = 4;
+
+    int64 createTimeLong = 5;
+    string content = 6;
+
+    map<string, string> tags = 7;
+    string appName = 8;
+    string sysName = 9;
+    string bank = 10;
+    string env = 16;
+}
