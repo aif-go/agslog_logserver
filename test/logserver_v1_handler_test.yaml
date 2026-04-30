@@ -1,0 +1,43 @@
+aglog:
+  topHandler: 
+    # - "asynclog1"
+    # - "logsvr1"
+  # async: 
+  #   group:
+  #     logg1:
+  #       worker: 1
+  #       queue: 1000
+  #       fullStrategy: "drop_new"
+  #   logs:
+  #     logsvr1:
+  #       group: logg1
+  #       log: logsvr1_1
+  logserver:
+    v1:
+      logs:
+        # logsvr1_1:
+        logsvr1:
+          logtype: "log"
+          envtype: "dev"
+          host: "localhost"
+          port: 7777
+          GRPCConnPoolSize: 1
+          attrs:
+            hzw: "sirius"
+          Pattern: "{time} {traceId} [{level}] {caller} {hzw} {msg} {k4}"
+      systeminfo:
+        bank: "hzwbank"
+        sysname: "hzwsys"
+        appname: "hzwapp"
+        compress: true
+        allowlevel: debug
+        clustername: "hzwcluster"
+        
+  zap:
+    logs:
+      zap1:
+        log_level: debug
+        encoding: console
+        compress: true
+        console: true
+        stdout: true

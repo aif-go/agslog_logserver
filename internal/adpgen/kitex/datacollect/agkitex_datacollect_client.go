@@ -4,7 +4,7 @@
 //
 // GenScope: service
 // Versions:
-//   - agkitex: v0.0.1
+//   - agkitex: v0.9.47
 //   - protoc: v6.33.1
 // Source:
 //   - log/log.proto
@@ -12,10 +12,10 @@
 package datacollect
 
 import (
-	log "ag-core/contribute/agslog_logserver_v1/api/log"
 	"context"
 	client "github.com/cloudwego/kitex/client"
 	callopt "github.com/cloudwego/kitex/client/callopt"
+	log "gitlab.allinfinance.com/aifgo/agslog_logserver_v1/api/log"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 

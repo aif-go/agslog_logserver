@@ -4,7 +4,7 @@
 //
 // GenScope: service
 // Versions:
-//   - agkitex: v0.0.1
+//   - agkitex: v0.9.47
 //   - protoc: v6.33.1
 // Source:
 //   - log/log.proto
@@ -12,8 +12,8 @@
 package datacollect
 
 import (
-	agclient "ag-core/contribute/agkitex/client"
 	client "github.com/cloudwego/kitex/client"
+	agclient "gitlab.allinfinance.com/aifgo/ag-core/contribute/agkitex/client"
 )
 
 // NewClientWithSuite Create a new client with the given suite.

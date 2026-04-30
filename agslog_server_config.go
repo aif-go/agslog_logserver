@@ -1,7 +1,7 @@
 package agsloglogserverv1
 
 const (
-	AgSlogServerConfigKey = "agslog.server.v1"
+	AgSlogServerConfigKey = "aglog.logserver.v1"
 )
 
 type (
@@ -10,11 +10,47 @@ type (
 	}
 
 	AgslogServerConfig struct {
+		LogType string
+		EnvType string
+
 		Host string
 		Port int
 
-		LogType string
+		GRPCConnPoolSize uint32
 
 		Attrs map[string]string
+
+		Pattern string
+	}
+
+	ConfOptions struct {
+		LogType string
+		EnvType string
+
+		Pattern          string
+		ContentFormatter *contentFormatter
 	}
 )
+
+func initConfOptions(conf *AgslogServerConfig) *ConfOptions {
+
+	opt := &ConfOptions{
+		LogType: "log",
+		EnvType: "dev",
+	}
+
+	if conf.LogType != "" {
+		opt.LogType = conf.LogType
+	}
+	if conf.EnvType != "" {
+		opt.EnvType = conf.EnvType
+	}
+
+	pattern := conf.Pattern
+	if pattern != "" {
+		opt.Pattern = pattern
+		opt.ContentFormatter = getFormatter(pattern)
+	}
+
+	return opt
+}

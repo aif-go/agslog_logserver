@@ -726,8 +726,8 @@ const file_log_log_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012I\n" +
 	"\vDataCollect\x12:\n" +
-	"\x04Send\x12\x18.api.log.ProtoBufMessage\x1a\x16.google.protobuf.Empty\"\x00B`\n" +
-	"\x18com.allinfinance.omp.logB\fLogGrpcProtoP\x01Z.ag-core/contribute/agslog_logserver_v1/api/log\xa2\x02\x03OMPb\x06proto3"
+	"\x04Send\x12\x18.api.log.ProtoBufMessage\x1a\x16.google.protobuf.Empty\"\x00Bk\n" +
+	"\x18com.allinfinance.omp.logB\fLogGrpcProtoP\x01Z9gitlab.allinfinance.com/aifgo/agslog_logserver_v1/api/log\xa2\x02\x03OMPb\x06proto3"
 
 var (
 	file_log_log_proto_rawDescOnce sync.Once
