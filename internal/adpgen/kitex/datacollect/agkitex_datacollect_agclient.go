@@ -13,7 +13,7 @@ package datacollect
 
 import (
 	client "github.com/cloudwego/kitex/client"
-	agclient "gitlab.allinfinance.com/aifgo/ag-core/contribute/agkitex/client"
+	agclient "github.com/aif-go/ag-core/contribute/agkitex/client"
 )
 
 // NewClientWithSuite Create a new client with the given suite.

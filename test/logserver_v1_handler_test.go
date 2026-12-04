@@ -11,11 +11,11 @@ import (
 
 	agsloglogserverv1 "gitlab.allinfinance.com/aifgo/agslog_logserver_v1"
 
-	"gitlab.allinfinance.com/aifgo/ag-core/ag/ag_common/agmetadata"
-	"gitlab.allinfinance.com/aifgo/ag-core/ag/ag_conf"
-	"gitlab.allinfinance.com/aifgo/ag-core/ag/ag_log"
-	"gitlab.allinfinance.com/aifgo/ag-core/ag/ag_log/agslog"
-	"gitlab.allinfinance.com/aifgo/ag-core/fxs"
+	"github.com/aif-go/ag-core/ag/ag_common/agmetadata"
+	"github.com/aif-go/ag-core/ag/ag_conf"
+	"github.com/aif-go/ag-core/ag/ag_log"
+	"github.com/aif-go/ag-core/ag/ag_log/agslog"
+	"github.com/aif-go/ag-core/fxs"
 
 	_ "net/http/pprof"
 

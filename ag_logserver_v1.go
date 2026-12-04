@@ -1,7 +1,7 @@
 package agsloglogserverv1
 
 import (
-	"gitlab.allinfinance.com/aifgo/ag-core/ag/ag_conf"
+	"github.com/aif-go/ag-core/ag/ag_conf"
 )
 
 // BindAsyncConfig 绑定异步配置

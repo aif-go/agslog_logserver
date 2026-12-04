@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"log/slog"
 
-	"gitlab.allinfinance.com/aifgo/ag-core/ag/ag_log/agslog"
+	"github.com/aif-go/ag-core/ag/ag_log/agslog"
 
 	slogmulti "github.com/samber/slog-multi"
 )

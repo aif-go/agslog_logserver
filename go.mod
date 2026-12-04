@@ -3,12 +3,12 @@ module gitlab.allinfinance.com/aifgo/agslog_logserver_v1
 go 1.24.8
 
 require (
+	github.com/aif-go/ag-core v0.0.1-alpha.9
+	github.com/aif-go/ag-core/contribute/agkitex v0.0.1-alpha.9
 	github.com/cloudwego/kitex v0.16.1
 	github.com/petermattis/goid v0.0.0-20260330135022-df67b199bc81
 	github.com/samber/slog-formatter v1.3.0
 	github.com/samber/slog-multi v1.8.0
-	gitlab.allinfinance.com/aifgo/ag-core v0.9.47
-	gitlab.allinfinance.com/aifgo/ag-core/contribute/agkitex v0.9.47
 	go.opentelemetry.io/otel/trace v1.38.0
 	go.uber.org/fx v1.24.0
 	google.golang.org/protobuf v1.36.11
@@ -16,7 +16,7 @@ require (
 
 require (
 	github.com/aliyun/alibaba-cloud-sdk-go v1.61.18 // indirect
-	github.com/buger/jsonparser v1.1.1 // indirect
+	github.com/buger/jsonparser v1.1.2 // indirect
 	github.com/bytedance/gopkg v0.1.3 // indirect
 	github.com/bytedance/sonic v1.15.0 // indirect
 	github.com/bytedance/sonic/loader v0.5.0 // indirect

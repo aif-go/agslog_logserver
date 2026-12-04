@@ -9,7 +9,7 @@ import (
 	"runtime"
 	"sync/atomic"
 
-	"gitlab.allinfinance.com/aifgo/ag-core/ag/ag_log/agslog"
+	"github.com/aif-go/ag-core/ag/ag_log/agslog"
 	"gitlab.allinfinance.com/aifgo/agslog_logserver_v1/api/log"
 
 	"github.com/petermattis/goid"
