@@ -13,9 +13,10 @@ package datacollect
 
 import (
 	"context"
+
+	log "github.com/aif-go/agslog_logserver/api/log"
 	client "github.com/cloudwego/kitex/client"
 	callopt "github.com/cloudwego/kitex/client/callopt"
-	log "gitlab.allinfinance.com/aifgo/agslog_logserver_v1/api/log"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 

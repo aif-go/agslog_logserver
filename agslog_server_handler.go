@@ -1,7 +1,7 @@
 package agsloglogserverv1
 
 import (
-	// "gitlab.allinfinance.com/aifgo/agslog_logserver_v1/config"
+	// "github.com/aif-go/agslog_logserver/config"
 
 	"context"
 	"fmt"

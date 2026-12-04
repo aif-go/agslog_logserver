@@ -4,10 +4,10 @@
 //
 // GenScope: package_group
 // Versions:
-//   - agserver: v0.9.47
-//   - protoc: v6.33.1
+//   - agserver: v0.0.1-alpha.9
+//   - protoc: v7.36.2
 // Source:
-//   - log/log.proto
+//   - api/log/log.proto
 
 package log
 

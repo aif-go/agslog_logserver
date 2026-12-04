@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 
 	"github.com/aif-go/ag-core/ag/ag_log/agslog"
-	"gitlab.allinfinance.com/aifgo/agslog_logserver_v1/api/log"
+	"github.com/aif-go/agslog_logserver/api/log"
 
 	"github.com/petermattis/goid"
 	"go.opentelemetry.io/otel/trace"
@@ -173,7 +173,6 @@ func loggerName(ctx context.Context) string {
 	}
 	return startName.(string)
 }
-
 
 /* extractTraceId */
 var (

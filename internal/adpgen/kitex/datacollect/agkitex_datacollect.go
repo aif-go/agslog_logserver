@@ -14,10 +14,11 @@ package datacollect
 import (
 	"context"
 	"errors"
+
+	log "github.com/aif-go/agslog_logserver/api/log"
 	client "github.com/cloudwego/kitex/client"
 	kitex "github.com/cloudwego/kitex/pkg/serviceinfo"
 	streaming "github.com/cloudwego/kitex/pkg/streaming"
-	log "gitlab.allinfinance.com/aifgo/agslog_logserver_v1/api/log"
 	proto "google.golang.org/protobuf/proto"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )

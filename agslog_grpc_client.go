@@ -1,10 +1,11 @@
 package agsloglogserverv1
 
 import (
-	"gitlab.allinfinance.com/aifgo/agslog_logserver_v1/internal/adpgen/kitex/datacollect"
 	"fmt"
 	"sync"
 	"time"
+
+	"github.com/aif-go/agslog_logserver/internal/adpgen/kitex/datacollect"
 
 	"github.com/cloudwego/kitex/client"
 	"github.com/cloudwego/kitex/transport"

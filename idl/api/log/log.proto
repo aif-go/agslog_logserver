@@ -6,7 +6,7 @@ option java_outer_classname = "LogGrpcProto";
 option objc_class_prefix = "OMP"; //Objective-C 类的前缀，避免与代码库类包冲突; OMPLogGrpcProto
 
 package api.log;
-option go_package = "gitlab.allinfinance.com/aifgo/agslog_logserver_v1/api/log";
+option go_package = "github.com/aif-go/agslog_logserver/api/log";
 
 import "google/protobuf/empty.proto";
 

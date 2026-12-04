@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	agsloglogserverv1 "gitlab.allinfinance.com/aifgo/agslog_logserver_v1"
+	agsloglogserverv1 "github.com/aif-go/agslog_logserver"
 
 	"github.com/aif-go/ag-core/ag/ag_common/agmetadata"
 	"github.com/aif-go/ag-core/ag/ag_conf"
