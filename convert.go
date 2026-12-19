@@ -26,7 +26,10 @@ func slogRecordToProtoBufLog(
 	opt *ConfOptions,
 ) (*log.ProtoBufMessage, error) {
 
-	systemInfo := GetSystemInfo()
+	systemInfo := opt.SystemInfo
+	if systemInfo == nil {
+		systemInfo = GetSystemInfo()
+	}
 	logtype := opt.LogType
 	compress := systemInfo.Compress
 
@@ -89,7 +92,10 @@ func convertToProtoBufLog(
 	opt *ConfOptions,
 ) *log.ProtoBufLog {
 
-	sinfo := GetSystemInfo()
+	sinfo := opt.SystemInfo
+	if sinfo == nil {
+		sinfo = GetSystemInfo()
+	}
 	envtype := opt.EnvType
 
 	frame, _ := runtime.CallersFrames([]uintptr{record.PC}).Next()
@@ -130,7 +136,10 @@ func convertToProtoBufGateMsg(
 	record slog.Record,
 	opt *ConfOptions,
 ) *log.ProtoBufGateMsg {
-	sinfo := GetSystemInfo()
+	sinfo := opt.SystemInfo
+	if sinfo == nil {
+		sinfo = GetSystemInfo()
+	}
 
 	// formatter := getFormatter(sinfo.ContentPattern)
 	// attrMap := collectAttrs(record, attrs)

@@ -1,10 +1,12 @@
 package agsloglogserverv1
 
 import (
-	"github.com/aif-go/ag-core/ag/ag_conf"
 	"fmt"
 	"log/slog"
 	"sync"
+
+	"github.com/aif-go/ag-core/ag/ag_conf"
+	"github.com/aif-go/ag-core/ag/ag_log/agslog"
 )
 
 var (
@@ -31,6 +33,18 @@ type (
 	}
 )
 
+// BindSystemInfo 使用最小 ConfigReader 接口绑定系统信息，不依赖全局 ag_conf.Binder。
+func BindSystemInfo(r agslog.ConfigReader) (*SystemInfo, error) {
+	sinfo := defaultSystemInfo()
+	if r == nil {
+		return sinfo, nil
+	}
+	if err := r.Bind(sinfo, fmt.Sprintf("%s.systeminfo", AgSlogServerConfigKey)); err != nil {
+		return nil, err
+	}
+	return sinfo, nil
+}
+
 func GetSystemInfo() *SystemInfo {
 	if systemInfo == nil {
 		sinfoMutex.Lock()
@@ -40,8 +54,11 @@ func GetSystemInfo() *SystemInfo {
 			return systemInfo
 		}
 
-		sinfo := defaultSystemInfo()
-		err := ag_conf.Binder.Bind(sinfo, fmt.Sprintf("%s.systeminfo", AgSlogServerConfigKey))
+		if ag_conf.Binder == nil {
+			return defaultSystemInfo()
+		}
+
+		sinfo, err := BindSystemInfo(ag_conf.Binder)
 		if err != nil {
 			slog.Error("Bind system info failed", "err", err)
 			return &SystemInfo{}

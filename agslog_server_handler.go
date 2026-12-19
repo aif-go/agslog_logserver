@@ -14,9 +14,42 @@ import (
 
 type (
 	AgslogHandlerBuilder struct {
-		Conf *AgslogServerConfigs
+		Conf       *AgslogServerConfigs
+		SystemInfo *SystemInfo
 	}
+
+	// LogServerHandlerProvider 实现 agslog.LogHandlerProvider SPI，支持 Bootstrap Stage 6 与按需配置绑定。
+	LogServerHandlerProvider struct{}
 )
+
+func NewLogServerHandlerProvider() *LogServerHandlerProvider {
+	return &LogServerHandlerProvider{}
+}
+
+func (p *LogServerHandlerProvider) Name() string {
+	return "agslog_logserver_v1"
+}
+
+func (p *LogServerHandlerProvider) BuildHandlers(r agslog.ConfigReader) ([]slog.Handler, error) {
+	conf, err := BindAgLogServerConfigsWithReader(r)
+	if err != nil {
+		return nil, err
+	}
+	if conf == nil || len(conf.Logs) == 0 {
+		return nil, nil
+	}
+
+	sinfo, err := BindSystemInfo(r)
+	if err != nil {
+		return nil, err
+	}
+
+	builder := &AgslogHandlerBuilder{
+		Conf:       conf,
+		SystemInfo: sinfo,
+	}
+	return builder.BuildAgslogServerHandlers(), nil
+}
 
 func NewAgslogHandlerBuilder(conf *AgslogServerConfigs) *AgslogHandlerBuilder {
 	return &AgslogHandlerBuilder{
@@ -55,8 +88,15 @@ func (b *AgslogHandlerBuilder) buildHandlerWithConfig(hname string, conf *Agslog
 		return nil
 	}
 
+	sinfo := b.SystemInfo
+	if sinfo == nil {
+		sinfo = GetSystemInfo()
+	}
+
 	opt := initConfOptions(conf)
-	allowLevelKey := GetSystemInfo().AllowLevel
+	opt.SystemInfo = sinfo
+
+	allowLevelKey := sinfo.AllowLevel
 	allowLevel, ok := LevelMap[allowLevelKey]
 	if !ok {
 		fmt.Printf("[ERROR] AllowLevel not found, key: %s\n", allowLevelKey)

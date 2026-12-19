@@ -29,6 +29,7 @@ type (
 
 		Pattern          string
 		ContentFormatter *contentFormatter
+		SystemInfo       *SystemInfo
 	}
 )
 
